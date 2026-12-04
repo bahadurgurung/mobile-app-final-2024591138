@@ -28,3 +28,7 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Flutter ###
+/build/
+/.dart_tool/

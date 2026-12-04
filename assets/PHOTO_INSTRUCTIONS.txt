@@ -1,0 +1,11 @@
+Add a photo of yourself to this folder and name it profile.jpg.
+The expected project path is Desktop/FinalProject/assets/profile.jpg.
+
+For a PNG photo, use profile.png and update photoPath in lib/app_info.dart
+to assets/profile.png. Keep the photo's actual file format.
+
+Register the assets/ directory in the existing flutter section of pubspec.yaml,
+then run flutter pub get and restart the app.
+
+The About screen shows a person icon if the photo is missing or cannot load.
+That icon is a temporary fallback. Add your real photo before final submission.

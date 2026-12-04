@@ -44,4 +44,12 @@ class Meal {
       ingredients: ingredients,
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'idMeal': id,
+      'strMeal': name,
+      'strMealThumb': image,
+    };
+  }
 }

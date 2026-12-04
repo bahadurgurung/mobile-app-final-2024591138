@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
+import '../services/favorites_storage.dart';
 
 class MealDetailScreen extends StatefulWidget {
   const MealDetailScreen({super.key, required this.mealId});
@@ -12,14 +13,90 @@ class MealDetailScreen extends StatefulWidget {
 }
 
 class _MealDetailScreenState extends State<MealDetailScreen> {
+  final FavoritesStorage storage = FavoritesStorage();
   Meal? meal;
   bool isLoading = true;
   String errorMessage = '';
+  bool isFavorite = false;
+  bool favoriteReady = false;
+  bool isSavingFavorite = false;
 
   @override
   void initState() {
     super.initState();
     loadMeal();
+    loadFavoriteStatus();
+  }
+
+  Future<void> loadFavoriteStatus() async {
+    if (!mounted) return;
+
+    try {
+      final saved = await storage.isFavorite(widget.mealId);
+      if (!mounted) return;
+
+      setState(() {
+        isFavorite = saved;
+        favoriteReady = true;
+      });
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Could not read saved favorites.'),
+          action: SnackBarAction(
+            label: 'Retry',
+            onPressed: loadFavoriteStatus,
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> toggleFavorite() async {
+    if (!mounted || isSavingFavorite || !favoriteReady) return;
+    final recipe = meal;
+    if (recipe == null) return;
+
+    final nextValue = !isFavorite;
+    setState(() {
+      isSavingFavorite = true;
+    });
+
+    try {
+      await storage.setFavorite(recipe, nextValue);
+      if (!mounted) return;
+
+      setState(() {
+        isFavorite = nextValue;
+        isSavingFavorite = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isFavorite ? 'Added to favorites.' : 'Removed from favorites.',
+          ),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        isSavingFavorite = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Could not update favorites. Please try again.'),
+          action: SnackBarAction(
+            label: 'Retry',
+            onPressed: toggleFavorite,
+          ),
+        ),
+      );
+    }
   }
 
   Future<void> loadMeal() async {
@@ -49,7 +126,19 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Recipe')),
+      appBar: AppBar(
+        title: const Text('Recipe'),
+        actions: [
+          IconButton(
+            onPressed: isLoading || meal == null || !favoriteReady || isSavingFavorite
+                ? null
+                : toggleFavorite,
+            icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
+            color: Colors.red,
+            tooltip: isFavorite ? 'Remove from favorites' : 'Add to favorites',
+          ),
+        ],
+      ),
       body: buildBody(),
     );
   }

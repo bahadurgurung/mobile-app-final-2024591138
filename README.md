@@ -1,4 +1,4 @@
-# RecipeVault (Flutter 3.50.1)
+# Recipe Explorer (Flutter 3.50.1)
 
 A recipe explorer for the Mobile App Design final project.
 

@@ -4,8 +4,8 @@ A recipe explorer for the Mobile App Design final project.
 
 | Item | Details |
 | --- | --- |
-| Student name | Shrestha Sanjay |
-| Student ID | 2024891220 |
+| Student name | Gurung Bahadur |
+| Student ID | 2024591138 |
 | App name | RecipeVault |
 | Flutter | 3.50.1, stable channel |
 | Dart | 3.14.0 |

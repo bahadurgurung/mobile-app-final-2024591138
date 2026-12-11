@@ -6,7 +6,7 @@ A recipe explorer for the Mobile App Design final project.
 | --- | --- |
 | Student name | Gurung Bahadur |
 | Student ID | 2024591138 |
-| App name | RecipeVault |
+| App name | Recipe Explorer |
 | Flutter | 3.50.1, stable channel |
 | Dart | 3.14.0 |
 
